@@ -18,8 +18,8 @@
 - name: mount | Check space available
   ansible.builtin.assert:
     that:
-      - item.size_available | int >= kilobytes_available | int
-    fail_msg: "{{ item.mount }} has {{ item.size_available }} KB, minimum required {{ kilobytes_available }}."
+      - (item.size_available | int / 1024) >= kilobytes_available | int
+    fail_msg: "{{ item.mount }} has {{ (item.size_available | int / 1024) | int }} KB, minimum required {{ kilobytes_available }}."
     quiet: true
   loop: "{{ ansible_facts['mounts'] }}"
   loop_control:
